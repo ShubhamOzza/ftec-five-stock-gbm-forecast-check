@@ -1,0 +1,44 @@
+# Five stocks, three years of daily log returns, and a 30-day normal simulation, checked against what happened.
+#
+# Two kinds of settings live here.
+# 1. The homework's inputs (stocks, period, the five questions, 500 paths). The homework was already submitted, so
+#    these are recorded after submission and used to rebuild the submitted answers.
+# 2. The extension under `extension` and `claims`, written and committed before any of it was run.
+
+course: Finance with R, UT Dallas MS FinTech, Spring 2026, Homework 1 (individual)
+status: rebuilt after submission
+
+data:
+  source: Yahoo Finance via yfinance, adjusted closes; the 13-week T-bill (^IRX) is an annual yield in percent
+  stocks: [AAPL, MSFT, NVDA, JPM, TSLA]
+  market: ^GSPC
+  tbill: ^IRX
+  start: 2023-01-01
+  end: 2025-12-31            # the homework's window (exclusive end, as tidyquant's `to`)
+  after_end: 2026-03-31      # prices after the window, used only by the extension to score the forecasts
+
+homework:
+  horizon: 30                # trading days ahead
+  paths: 500
+  seed: 42
+  band: [0.05, 0.95]
+
+extension:
+  drift_fix: the submitted R code subtracts sigma^2/2 from the mean of log returns; the log mean is already the log drift
+  rolling:
+    window: 252              # trailing trading days used to estimate mean and sd at each forecast date
+    every: 5                 # a new forecast date every 5 trading days
+    first_origin: 2024-01-02
+    last_origin: 2025-12-30  # the last forecast date whose 30-day outcome is still inside or just after the window
+    paths: 5000
+  models:
+    normal: log returns normal with the trailing mean and sd
+    bootstrap: 30 daily log returns resampled with replacement from the trailing window
+  normality_test: Jarque-Bera at the 1% level
+
+claims:
+  c1: {text: "Every stock's daily log returns reject normality (Jarque-Bera p below 0.01)", blind: true}
+  c2: {text: "Every stock's excess kurtosis is above 1", blind: true}
+  c3: {text: "Pooled over stocks and forecast dates, the normal model's 90% band covers the realised 30-day price less than 90% of the time", blind: true}
+  c4: {text: "The bootstrap band's coverage is closer to 90% than the normal band's", blind: true}
+  c5: {text: "The realised price 30 trading days after the window falls inside the homework's simulated 90% band for at least 4 of the 5 stocks", blind: true}
