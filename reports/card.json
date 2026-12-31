@@ -1,0 +1,14 @@
+{
+ "tag": "Course project",
+ "title": "Are Daily Returns Normal, and Does a Normal 30-Day Simulation Still Work?",
+ "desc": "Five stocks' daily log returns from 2023 to 2025 fail every normality test, with 3.5 to 7.4 times the normal rate of extreme days. Yet a normal 30-day price simulation, its drift corrected from my submitted R script, held the actual price inside its 90% band 89% of the time over 500 rolling forecasts, and a bootstrap of real returns did no better.",
+ "stack": [
+  "Python",
+  "Monte Carlo",
+  "Bootstrap",
+  "yfinance",
+  "R"
+ ],
+ "page": "projects/ftec-five-stock-gbm-forecast-check.html",
+ "thumb": "<svg viewBox=\"0 0 320 160\" preserveAspectRatio=\"none\"><text x=\"160\" y=\"16\" font-family=\"IBM Plex Mono,monospace\" font-size=\"8.5\" fill=\"rgba(20,30,20,.45)\" text-anchor=\"middle\">WHERE THE ACTUAL PRICE LANDED</text><line x1=\"20\" y1=\"140\" x2=\"300\" y2=\"140\" stroke=\"#9aa5b1\" stroke-width=\"0.8\"/><rect x=\"30\" y=\"49.8\" width=\"21\" height=\"90.2\" rx=\"3\" fill=\"#1F5C3E\"/><rect x=\"57\" y=\"35.4\" width=\"21\" height=\"104.6\" rx=\"3\" fill=\"#1F5C3E\"/><rect x=\"84\" y=\"30.0\" width=\"21\" height=\"110.0\" rx=\"3\" fill=\"#1F5C3E\"/><rect x=\"111\" y=\"37.2\" width=\"21\" height=\"102.8\" rx=\"3\" fill=\"#1F5C3E\"/><rect x=\"138\" y=\"53.4\" width=\"21\" height=\"86.6\" rx=\"3\" fill=\"#1F5C3E\"/><rect x=\"165\" y=\"67.9\" width=\"21\" height=\"72.1\" rx=\"3\" fill=\"#1F5C3E\"/><rect x=\"192\" y=\"53.4\" width=\"21\" height=\"86.6\" rx=\"3\" fill=\"#1F5C3E\"/><rect x=\"219\" y=\"55.2\" width=\"21\" height=\"84.8\" rx=\"3\" fill=\"#1F5C3E\"/><rect x=\"246\" y=\"57.0\" width=\"21\" height=\"83.0\" rx=\"3\" fill=\"#1F5C3E\"/><rect x=\"273\" y=\"58.9\" width=\"21\" height=\"81.1\" rx=\"3\" fill=\"#1F5C3E\"/><line x1=\"20\" y1=\"49.8\" x2=\"300\" y2=\"49.8\" stroke=\"#B5432F\" stroke-width=\"1\" stroke-dasharray=\"4 3\"/></svg>"
+}

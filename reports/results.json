@@ -1,0 +1,537 @@
+{
+ "data": {
+  "n_days": 751,
+  "first": "2023-01-03",
+  "last": "2025-12-30",
+  "tbill_mean": 4.685700396881916,
+  "tbill_last": 3.539999961853028
+ },
+ "stats": {
+  "AAPL": {
+   "mean": 0.0010611531841949002,
+   "sd": 0.0160382803877138,
+   "skew": 0.5012525827923011,
+   "kurtosis": 14.208637211483152,
+   "excess_kurtosis": 11.208637211483152,
+   "ann_return": 0.26741060241711484,
+   "ann_vol": 0.2545998081780918,
+   "jb_p": 0.0,
+   "worst": -0.09701325954443085,
+   "best": 0.14261743696627427,
+   "share_beyond_3sd": 0.014666666666666666,
+   "shapiro_p": 6.5099025825851036e-21,
+   "t_df": 3.260102798566175,
+   "t_loglik_gain": 91.11453276172801,
+   "drift_se": 0.0005856351967962367,
+   "drift_t": 1.8119696186295189
+  },
+  "MSFT": {
+   "mean": 0.0009786526917993743,
+   "sd": 0.014567553800495058,
+   "skew": 0.3338161731425934,
+   "kurtosis": 7.531056138001469,
+   "excess_kurtosis": 4.531056138001469,
+   "ann_return": 0.24662047833344233,
+   "ann_vol": 0.23125274739998256,
+   "jb_p": 4.5562571818577565e-143,
+   "worst": -0.06380181734202228,
+   "best": 0.09652487045551883,
+   "share_beyond_3sd": 0.009333333333333334,
+   "shapiro_p": 2.929393985440749e-14,
+   "t_df": 4.35878151752093,
+   "t_loglik_gain": 44.49737639180512,
+   "drift_se": 0.0005319318549467504,
+   "drift_t": 1.839808394060821
+  },
+  "NVDA": {
+   "mean": 0.0034315797512304725,
+   "sd": 0.031272127760938837,
+   "skew": 0.39574909348208437,
+   "kurtosis": 9.540450233467357,
+   "excess_kurtosis": 6.540450233467357,
+   "ann_return": 0.864758097310079,
+   "ann_vol": 0.49642963813969987,
+   "jb_p": 2.9321875220221652e-295,
+   "worst": -0.1859463618211743,
+   "best": 0.2180879919552563,
+   "share_beyond_3sd": 0.012,
+   "shapiro_p": 4.9751876809954766e-17,
+   "t_df": 4.6204184921043865,
+   "t_loglik_gain": 56.90245642311584,
+   "drift_se": 0.0011418966530566481,
+   "drift_t": 3.00515790290195
+  },
+  "JPM": {
+   "mean": 0.0012622775057677545,
+   "sd": 0.014530230694127995,
+   "skew": -0.12267689947117272,
+   "kurtosis": 11.664339605958778,
+   "excess_kurtosis": 8.664339605958778,
+   "ann_return": 0.31809393145347414,
+   "ann_vol": 0.2306602614543606,
+   "jb_p": 0.0,
+   "worst": -0.07778683626711924,
+   "best": 0.10925360565825137,
+   "share_beyond_3sd": 0.02,
+   "shapiro_p": 7.489181397379807e-22,
+   "t_df": 3.3070465080585913,
+   "t_loglik_gain": 97.88468333618766,
+   "drift_se": 0.00053056900779519,
+   "drift_t": 2.3791014688423306
+  },
+  "TSLA": {
+   "mean": 0.0019146495462764067,
+   "sd": 0.03752955643997643,
+   "skew": 0.23072985652837852,
+   "kurtosis": 6.292222873610033,
+   "excess_kurtosis": 3.292222873610033,
+   "ann_return": 0.4824916856616545,
+   "ann_vol": 0.5957632389284412,
+   "jb_p": 1.0115020531550862e-75,
+   "worst": -0.16754574067757666,
+   "best": 0.20449058000160125,
+   "share_beyond_3sd": 0.010666666666666666,
+   "shapiro_p": 4.599565845610849e-12,
+   "t_df": 5.036842850533493,
+   "t_loglik_gain": 34.92091763422172,
+   "drift_se": 0.0013703856423558911,
+   "drift_t": 1.3971611253784353
+  },
+  "^GSPC": {
+   "mean": 0.0007861903896249795,
+   "sd": 0.009469842365992817,
+   "skew": 0.3247732366295556,
+   "kurtosis": 17.161692339546544,
+   "excess_kurtosis": 14.161692339546544,
+   "ann_return": 0.19811997818549484,
+   "ann_vol": 0.150329087132403,
+   "jb_p": 0.0,
+   "worst": -0.06160906189823123,
+   "best": 0.09089487983303712,
+   "share_beyond_3sd": 0.009333333333333334,
+   "shapiro_p": 1.7722404184003997e-21,
+   "t_df": 3.981957809857017,
+   "t_loglik_gain": 80.70314517801444,
+   "drift_se": 0.00034578975199149055,
+   "drift_t": 2.2736081248709956
+  }
+ },
+ "corr": {
+  "AAPL": {
+   "AAPL": 1.0,
+   "MSFT": 0.4865,
+   "NVDA": 0.371,
+   "JPM": 0.3054,
+   "TSLA": 0.4379
+  },
+  "MSFT": {
+   "AAPL": 0.4865,
+   "MSFT": 1.0,
+   "NVDA": 0.5443,
+   "JPM": 0.2498,
+   "TSLA": 0.3646
+  },
+  "NVDA": {
+   "AAPL": 0.371,
+   "MSFT": 0.5443,
+   "NVDA": 1.0,
+   "JPM": 0.2646,
+   "TSLA": 0.3817
+  },
+  "JPM": {
+   "AAPL": 0.3054,
+   "MSFT": 0.2498,
+   "NVDA": 0.2646,
+   "JPM": 1.0,
+   "TSLA": 0.3462
+  },
+  "TSLA": {
+   "AAPL": 0.4379,
+   "MSFT": 0.3646,
+   "NVDA": 0.3817,
+   "JPM": 0.3462,
+   "TSLA": 1.0
+  }
+ },
+ "beta": {
+  "AAPL": 1.1642970624627245,
+  "MSFT": 1.0401393762363564,
+  "NVDA": 2.1364744942067366,
+  "JPM": 0.9227764600718374,
+  "TSLA": 2.305938585601495
+ },
+ "single": {
+  "AAPL": {
+   "s0": 272.1319274902344,
+   "median_fix": 278.6067639641932,
+   "median_submitted": 277.53385975859055,
+   "band_lo": 241.54142325223566,
+   "band_hi": 327.1017486736051,
+   "realised": 261.0653991699219,
+   "realised_date": "2026-02-12",
+   "inside": true,
+   "realised_pct_rank": 0.228,
+   "drift_gap_30d": 0.003865849761668372
+  },
+  "MSFT": {
+   "s0": 483.472900390625,
+   "median_fix": 497.171980129399,
+   "median_submitted": 495.59189631565306,
+   "band_lo": 434.96064391745045,
+   "band_hi": 564.5432114293333,
+   "realised": 398.536865234375,
+   "realised_date": "2026-02-12",
+   "inside": false,
+   "realised_pct_rank": 0.004,
+   "drift_gap_30d": 0.0031882761310115804
+  },
+  "NVDA": {
+   "s0": 186.8036193847656,
+   "median_fix": 208.00153535953947,
+   "median_submitted": 204.9725917849341,
+   "band_lo": 155.10472407831844,
+   "band_hi": 277.2556129433501,
+   "realised": 186.2059631347656,
+   "realised_date": "2026-02-12",
+   "inside": true,
+   "realised_pct_rank": 0.258,
+   "drift_gap_30d": 0.01477731021610662
+  },
+  "JPM": {
+   "s0": 317.3087463378906,
+   "median_fix": 329.79983086011816,
+   "median_submitted": 328.75703523227423,
+   "band_lo": 288.98402295726123,
+   "band_hi": 372.6503406864256,
+   "realised": 298.2607116699219,
+   "realised_date": "2026-02-12",
+   "inside": true,
+   "realised_pct_rank": 0.1,
+   "drift_gap_30d": 0.0031719340305742527
+  },
+  "TSLA": {
+   "s0": 454.4299926757813,
+   "median_fix": 487.1182151374476,
+   "median_submitted": 476.9348129571407,
+   "band_lo": 347.2861817763241,
+   "band_hi": 667.3587099008237,
+   "realised": 417.0700073242188,
+   "realised_date": "2026-02-12",
+   "inside": true,
+   "realised_pct_rank": 0.214,
+   "drift_gap_30d": 0.02135176947383366
+  }
+ },
+ "rolling": {
+  "n_origins": 100,
+  "n": 500,
+  "cover_normal": 0.89,
+  "cover_boot": 0.888,
+  "below_normal": 0.06,
+  "above_normal": 0.05,
+  "by_ticker": {
+   "AAPL": {
+    "in_normal": 0.86,
+    "in_boot": 0.85
+   },
+   "JPM": {
+    "in_normal": 0.92,
+    "in_boot": 0.92
+   },
+   "MSFT": {
+    "in_normal": 0.87,
+    "in_boot": 0.88
+   },
+   "NVDA": {
+    "in_normal": 0.92,
+    "in_boot": 0.91
+   },
+   "TSLA": {
+    "in_normal": 0.88,
+    "in_boot": 0.88
+   }
+  },
+  "n_eff_per_ticker": 16.666666666666668,
+  "n_eff_total": 83.33333333333334,
+  "target": 0.8999999999999999,
+  "se_cover": 0.032863353450309975,
+  "z_normal": -0.3042903097250891
+ },
+ "claims": {
+  "c1": {
+   "text": "Every stock's daily log returns reject normality (Jarque-Bera p below 0.01)",
+   "blind": true,
+   "holds": true
+  },
+  "c2": {
+   "text": "Every stock's excess kurtosis is above 1",
+   "blind": true,
+   "holds": true
+  },
+  "c3": {
+   "text": "Pooled over stocks and forecast dates, the normal model's 90% band covers the realised 30-day price less than 90% of the time",
+   "blind": true,
+   "holds": true
+  },
+  "c4": {
+   "text": "The bootstrap band's coverage is closer to 90% than the normal band's",
+   "blind": true,
+   "holds": false
+  },
+  "c5": {
+   "text": "The realised price 30 trading days after the window falls inside the homework's simulated 90% band for at least 4 of the 5 stocks",
+   "blind": true,
+   "holds": true
+  }
+ },
+ "tables": {
+  "stats": {
+   "columns": [
+    "Ticker",
+    "Mean",
+    "Std dev",
+    "Skewness",
+    "Kurtosis",
+    "Annual vol",
+    "Jarque-Bera p",
+    "Days beyond 3 sd"
+   ],
+   "rows": [
+    {
+     "Ticker": "AAPL",
+     "Mean": "0.106%",
+     "Std dev": "1.60%",
+     "Skewness": "0.50",
+     "Kurtosis": "14.21",
+     "Annual vol": "25.5%",
+     "Jarque-Bera p": "0.0e+00",
+     "Days beyond 3 sd": "1.5%"
+    },
+    {
+     "Ticker": "MSFT",
+     "Mean": "0.098%",
+     "Std dev": "1.46%",
+     "Skewness": "0.33",
+     "Kurtosis": "7.53",
+     "Annual vol": "23.1%",
+     "Jarque-Bera p": "4.6e-143",
+     "Days beyond 3 sd": "0.9%"
+    },
+    {
+     "Ticker": "NVDA",
+     "Mean": "0.343%",
+     "Std dev": "3.13%",
+     "Skewness": "0.40",
+     "Kurtosis": "9.54",
+     "Annual vol": "49.6%",
+     "Jarque-Bera p": "2.9e-295",
+     "Days beyond 3 sd": "1.2%"
+    },
+    {
+     "Ticker": "JPM",
+     "Mean": "0.126%",
+     "Std dev": "1.45%",
+     "Skewness": "-0.12",
+     "Kurtosis": "11.66",
+     "Annual vol": "23.1%",
+     "Jarque-Bera p": "0.0e+00",
+     "Days beyond 3 sd": "2.0%"
+    },
+    {
+     "Ticker": "TSLA",
+     "Mean": "0.191%",
+     "Std dev": "3.75%",
+     "Skewness": "0.23",
+     "Kurtosis": "6.29",
+     "Annual vol": "59.6%",
+     "Jarque-Bera p": "1.0e-75",
+     "Days beyond 3 sd": "1.1%"
+    },
+    {
+     "Ticker": "^GSPC",
+     "Mean": "0.079%",
+     "Std dev": "0.95%",
+     "Skewness": "0.32",
+     "Kurtosis": "17.16",
+     "Annual vol": "15.0%",
+     "Jarque-Bera p": "0.0e+00",
+     "Days beyond 3 sd": "0.9%"
+    }
+   ]
+  },
+  "single": {
+   "columns": [
+    "Ticker",
+    "Last close 2025",
+    "Median in 30 days",
+    "Median, submitted drift",
+    "90% band",
+    "Actual",
+    "Inside"
+   ],
+   "rows": [
+    {
+     "Ticker": "AAPL",
+     "Last close 2025": "272.13",
+     "Median in 30 days": "278.61",
+     "Median, submitted drift": "277.53",
+     "90% band": "241.54 to 327.10",
+     "Actual": "261.07",
+     "Inside": "yes"
+    },
+    {
+     "Ticker": "MSFT",
+     "Last close 2025": "483.47",
+     "Median in 30 days": "497.17",
+     "Median, submitted drift": "495.59",
+     "90% band": "434.96 to 564.54",
+     "Actual": "398.54",
+     "Inside": "no"
+    },
+    {
+     "Ticker": "NVDA",
+     "Last close 2025": "186.80",
+     "Median in 30 days": "208.00",
+     "Median, submitted drift": "204.97",
+     "90% band": "155.10 to 277.26",
+     "Actual": "186.21",
+     "Inside": "yes"
+    },
+    {
+     "Ticker": "JPM",
+     "Last close 2025": "317.31",
+     "Median in 30 days": "329.80",
+     "Median, submitted drift": "328.76",
+     "90% band": "288.98 to 372.65",
+     "Actual": "298.26",
+     "Inside": "yes"
+    },
+    {
+     "Ticker": "TSLA",
+     "Last close 2025": "454.43",
+     "Median in 30 days": "487.12",
+     "Median, submitted drift": "476.93",
+     "90% band": "347.29 to 667.36",
+     "Actual": "417.07",
+     "Inside": "yes"
+    }
+   ]
+  },
+  "rolling": {
+   "columns": [
+    "Ticker",
+    "Normal band coverage",
+    "Bootstrap band coverage"
+   ],
+   "rows": [
+    {
+     "Ticker": "AAPL",
+     "Normal band coverage": "86.0%",
+     "Bootstrap band coverage": "85.0%"
+    },
+    {
+     "Ticker": "JPM",
+     "Normal band coverage": "92.0%",
+     "Bootstrap band coverage": "92.0%"
+    },
+    {
+     "Ticker": "MSFT",
+     "Normal band coverage": "87.0%",
+     "Bootstrap band coverage": "88.0%"
+    },
+    {
+     "Ticker": "NVDA",
+     "Normal band coverage": "92.0%",
+     "Bootstrap band coverage": "91.0%"
+    },
+    {
+     "Ticker": "TSLA",
+     "Normal band coverage": "88.0%",
+     "Bootstrap band coverage": "88.0%"
+    },
+    {
+     "Ticker": "All",
+     "Normal band coverage": "89.0%",
+     "Bootstrap band coverage": "88.8%"
+    }
+   ]
+  },
+  "claims": {
+   "columns": [
+    "Claim",
+    "Statement",
+    "Blind",
+    "Result"
+   ],
+   "rows": [
+    {
+     "Claim": "c1",
+     "Statement": "Every stock's daily log returns reject normality (Jarque-Bera p below 0.01)",
+     "Blind": "yes",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c2",
+     "Statement": "Every stock's excess kurtosis is above 1",
+     "Blind": "yes",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c3",
+     "Statement": "Pooled over stocks and forecast dates, the normal model's 90% band covers the realised 30-day price less than 90% of the time",
+     "Blind": "yes",
+     "Result": "holds"
+    },
+    {
+     "Claim": "c4",
+     "Statement": "The bootstrap band's coverage is closer to 90% than the normal band's",
+     "Blind": "yes",
+     "Result": "fails"
+    },
+    {
+     "Claim": "c5",
+     "Statement": "The realised price 30 trading days after the window falls inside the homework's simulated 90% band for at least 4 of the 5 stocks",
+     "Blind": "yes",
+     "Result": "holds"
+    }
+   ]
+  }
+ },
+ "prose": {
+  "n_claims": 5,
+  "n_hold": 4,
+  "n_inside": 4,
+  "mean_pct_rank": 0.1608,
+  "n_below_median": 5,
+  "corr_max_pair": "MSFT and NVDA",
+  "corr_max": 0.544262917030974,
+  "corr_min_pair": "MSFT and JPM",
+  "corr_min": 0.24984349357889507,
+  "normal_3sd": 0.002699796063260186,
+  "beyond3_min": 0.009333333333333334,
+  "beyond3_max": 0.02,
+  "beyond3_max_ticker": "JPM",
+  "market_30d": -0.009205083725705387,
+  "iid_30d_excess_kurt_max": 0.3736212403827717,
+  "beyond3_ratio_min": 3.4570512418862864,
+  "beyond3_ratio_max": 7.407966946899185,
+  "drift_sig": "NVDA and JPM",
+  "n_drift_sig": 2,
+  "t_df_min": 3.260102798566175,
+  "t_df_max": 5.036842850533493,
+  "n_shapiro_reject": 5,
+  "max_kurt_ticker": "AAPL",
+  "min_kurt_ticker": "TSLA"
+ },
+ "figure_settings": {
+  "history_days": 120,
+  "paths_shown": 50
+ },
+ "figures": {
+  "returns": "figures/fig1_log_returns.png",
+  "hists": "figures/fig2_histograms.png",
+  "qq": "figures/fig5_qq.png",
+  "paths": "figures/fig3_paths_and_outcome.png",
+  "pit": "figures/fig4_calibration.png"
+ }
+}

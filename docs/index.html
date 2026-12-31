@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Are five stocks' daily returns normal, and would a normal 30-day simulation have covered what came next?</title>
+<meta name="description" content="Five stocks' daily log returns tested for normality, a 30-day normal price simulation with its drift corrected, and the simulation scored against real prices: one forecast and hundreds of rolling ones, normal against bootstrap.">
+<!-- Generated from docs/index.template.html by tools/render.py. Every number comes from reports/results.json. -->
+<style>
+  :root { --ink: #191919; --ink2: #666666; --accent: #1d5fb0; --deep: #0f2f57; --card: #f3f6fa; --line: #dde3ea; --bg: #ffffff; }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #e8ecf0; --ink2: #a8b2bd; --accent: #7fb2ee; --card: #18212b; --line: #2a3644; --bg: #0f151c; }
+    figure img { background: #fff; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 17px/1.6 "Segoe UI", system-ui, -apple-system, Arial, sans-serif; color: var(--ink); background: var(--bg); }
+  h1, h2, h3 { font-family: Cambria, Georgia, serif; line-height: 1.2; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+  header.hero { background: #0f2f57; color: #fff; padding: 64px 0 48px; }
+  .hero h1 { font-size: clamp(32px, 5vw, 50px); margin: 0 0 12px; }
+  .hero p.lead { font-size: 20px; color: #e3ecf7; max-width: 780px; margin: 0 0 26px; }
+  .hero .meta { color: #a9c4e6; font-size: 15px; }
+  .btns { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 24px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 8px; font-weight: 600; text-decoration: none; font-size: 15px; }
+  .btn.primary { background: #f47230; color: #191919; }
+  .btn.ghost { border: 1.5px solid #a9c4e6; color: #fff; }
+  nav.toc { position: sticky; top: 0; z-index: 5; background: var(--bg); border-bottom: 1px solid var(--line); }
+  nav.toc .wrap { display: flex; gap: 22px; overflow-x: auto; padding: 12px 24px; font-size: 15px; white-space: nowrap; }
+  nav.toc a { text-decoration: none; color: var(--ink2); }
+  section { padding: 48px 0 8px; }
+  section h2 { font-size: 30px; margin: 0 0 8px; }
+  p.sub { color: var(--ink2); max-width: 800px; margin-top: 0; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 18px; margin: 24px 0; }
+  .stat { background: var(--card); border-radius: 12px; padding: 20px; }
+  .stat .n { font-family: Cambria, Georgia, serif; font-size: 40px; font-weight: 700; color: var(--accent); line-height: 1.1; }
+  .stat .l { font-weight: 700; }
+  .stat .s { color: var(--ink2); font-size: 15px; }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; font-size: 15px; }
+  th { text-align: left; background: #0f2f57; color: #fff; padding: 9px 11px; font-weight: 600; }
+  td { padding: 9px 11px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  .scroll { overflow-x: auto; }
+  figure { margin: 24px 0; }
+  figure img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; }
+  figcaption { color: var(--ink2); font-size: 14px; margin-top: 8px; }
+  .note { background: var(--card); border-left: 4px solid #f47230; border-radius: 8px; padding: 16px 20px; margin: 24px 0; }
+  code { font-size: 15px; }
+  footer { margin-top: 56px; padding: 28px 0 44px; border-top: 1px solid var(--line); color: var(--ink2); font-size: 14px; }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <h1>Are five stocks' daily returns normal, and would a normal 30-day simulation have covered what came next?</h1>
+    <p class="lead">AAPL, MSFT, NVDA, JPM and TSLA, 2023-01-03 to 2025-12-30: the homework's
+      summary statistics, histograms and 30-day simulation, a fix to the simulation's drift, and a check of the
+      simulation against the prices that came after. A Finance with R homework, rebuilt after submission.</p>
+    <div class="btns">
+      <a class="btn primary" href="#results">See the results</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/ftec-five-stock-gbm-forecast-check">Code on GitHub</a>
+      <a class="btn ghost" href="https://github.com/ShubhamOzza/ftec-five-stock-gbm-forecast-check/blob/main/notebooks/Five_Stock_GBM_Forecast_Check.ipynb">Read the notebook</a>
+    </div>
+    <div class="meta">Shubham Oza · MS FinTech, UT Dallas · data: Yahoo Finance</div>
+  </div>
+</header>
+<nav class="toc"><div class="wrap">
+  <a href="#results">Results</a><a href="#normality">Normality</a><a href="#drift">The drift</a>
+  <a href="#forecast">The forecast</a><a href="#rolling">Rolling check</a><a href="#claims">Claims</a>
+  <a href="#limits">Limits</a><a href="#references">References</a>
+</div></nav>
+<main class="wrap">
+<section id="results">
+  <h2>Wrong for one day, nearly right for 30</h2>
+  <p class="sub">Daily returns have fat tails, yet a normal 30-day band holds the price about as often as it promises,
+    because 30 daily returns added together are much closer to normal than one.</p>
+  <div class="stats">
+    <div class="stat"><div class="n">3.5 to 7.4x</div><div class="l">extreme days compared with a normal</div><div class="s">days beyond 3 standard deviations, by stock</div></div>
+    <div class="stat"><div class="n">89.0%</div><div class="l">of rolling forecasts inside the normal 90% band</div><div class="s">500 forecasts; standard error about 3.3%</div></div>
+    <div class="stat"><div class="n">4 of 5</div><div class="l">stocks inside the homework's own band</div><div class="s">scored on 2026-02-12; MSFT missed</div></div>
+  </div>
+</section>
+<section id="normality">
+  <h2>Daily returns are not normal</h2>
+  <p class="sub">Jarque-Bera and Shapiro-Wilk reject normality for every stock. Kurtosis runs from
+    6.3 to 14.2, against 3 for a normal, and a Student-t
+    with 3.3 to 5.0 degrees of freedom fits far better.</p>
+  <div class="scroll"><table><thead><tr><th>Ticker</th><th>Mean</th><th>Std dev</th><th>Skewness</th><th>Kurtosis</th><th>Annual vol</th><th>Jarque-Bera p</th><th>Days beyond 3 sd</th></tr></thead><tbody><tr><td>AAPL</td><td>0.106%</td><td>1.60%</td><td>0.50</td><td>14.21</td><td>25.5%</td><td>0.0e+00</td><td>1.5%</td></tr><tr><td>MSFT</td><td>0.098%</td><td>1.46%</td><td>0.33</td><td>7.53</td><td>23.1%</td><td>4.6e-143</td><td>0.9%</td></tr><tr><td>NVDA</td><td>0.343%</td><td>3.13%</td><td>0.40</td><td>9.54</td><td>49.6%</td><td>2.9e-295</td><td>1.2%</td></tr><tr><td>JPM</td><td>0.126%</td><td>1.45%</td><td>-0.12</td><td>11.66</td><td>23.1%</td><td>0.0e+00</td><td>2.0%</td></tr><tr><td>TSLA</td><td>0.191%</td><td>3.75%</td><td>0.23</td><td>6.29</td><td>59.6%</td><td>1.0e-75</td><td>1.1%</td></tr><tr><td>^GSPC</td><td>0.079%</td><td>0.95%</td><td>0.32</td><td>17.16</td><td>15.0%</td><td>0.0e+00</td><td>0.9%</td></tr></tbody></table></div>
+  <figure><img src="figures/fig2_histograms.png" alt="Histograms of daily log returns with the fitted normal">
+    <figcaption>Taller middles and longer tails than the fitted normal.</figcaption></figure>
+  <figure><img src="figures/fig5_qq.png" alt="Q-Q plots against the normal and a fitted Student-t">
+    <figcaption>Against the normal the points bend away at both ends; against the fitted t they stay on the line.</figcaption></figure>
+</section>
+<section id="drift">
+  <h2>A drift counted twice</h2>
+  <p class="sub">My R script subtracted sigma squared over two from the mean of daily log returns. That mean is
+    already the drift of the log price, and the course's lecture code uses it as is. With the same random draws the
+    error lowers the 30-day price by 0.4% for AAPL and
+    2.1% for TSLA.</p>
+</section>
+<section id="forecast">
+  <h2>The homework's forecast, scored</h2>
+  <p class="sub">From the last close of 2025, 500 paths per stock. The actual price on
+    2026-02-12 fell inside the 90% band for 4 of 5 stocks and below
+    the median for all 5, while the S&amp;P 500 moved
+    -0.9%. One shared month says little about the model.</p>
+  <div class="scroll"><table><thead><tr><th>Ticker</th><th>Last close 2025</th><th>Median in 30 days</th><th>Median, submitted drift</th><th>90% band</th><th>Actual</th><th>Inside</th></tr></thead><tbody><tr><td>AAPL</td><td>272.13</td><td>278.61</td><td>277.53</td><td>241.54 to 327.10</td><td>261.07</td><td>yes</td></tr><tr><td>MSFT</td><td>483.47</td><td>497.17</td><td>495.59</td><td>434.96 to 564.54</td><td>398.54</td><td>no</td></tr><tr><td>NVDA</td><td>186.80</td><td>208.00</td><td>204.97</td><td>155.10 to 277.26</td><td>186.21</td><td>yes</td></tr><tr><td>JPM</td><td>317.31</td><td>329.80</td><td>328.76</td><td>288.98 to 372.65</td><td>298.26</td><td>yes</td></tr><tr><td>TSLA</td><td>454.43</td><td>487.12</td><td>476.93</td><td>347.29 to 667.36</td><td>417.07</td><td>yes</td></tr></tbody></table></div>
+  <figure><img src="figures/fig3_paths_and_outcome.png" alt="Price history, simulated paths and the actual price for five stocks"></figure>
+</section>
+<section id="rolling">
+  <h2>500 rolling forecasts</h2>
+  <p class="sub">Every 5 trading days in 2024 and 2025, each model is fitted to the
+    trailing 252 days and scored on the price 30 days later. The normal band held
+    89.0%, the bootstrap of real past returns 88.8%. The
+    windows overlap, so only about 83 forecasts are independent.</p>
+  <div class="scroll"><table><thead><tr><th>Ticker</th><th>Normal band coverage</th><th>Bootstrap band coverage</th></tr></thead><tbody><tr><td>AAPL</td><td>86.0%</td><td>85.0%</td></tr><tr><td>JPM</td><td>92.0%</td><td>92.0%</td></tr><tr><td>MSFT</td><td>87.0%</td><td>88.0%</td></tr><tr><td>NVDA</td><td>92.0%</td><td>91.0%</td></tr><tr><td>TSLA</td><td>88.0%</td><td>88.0%</td></tr><tr><td>All</td><td>89.0%</td><td>88.8%</td></tr></tbody></table></div>
+  <figure><img src="figures/fig4_calibration.png" alt="Histograms of the percentile at which the actual price landed">
+    <figcaption>A calibrated model gives a flat histogram.</figcaption></figure>
+</section>
+<section id="claims">
+  <h2>Claims written down first</h2>
+  <p class="sub">4 of 5 hold. c3 holds, but its
+    coverage is only -0.3 standard errors from 90%, which is noise; c4 fails because the bootstrap did no better.</p>
+  <div class="scroll"><table><thead><tr><th>Claim</th><th>Statement</th><th>Blind</th><th>Result</th></tr></thead><tbody><tr><td>c1</td><td>Every stock&#x27;s daily log returns reject normality (Jarque-Bera p below 0.01)</td><td>yes</td><td>holds</td></tr><tr><td>c2</td><td>Every stock&#x27;s excess kurtosis is above 1</td><td>yes</td><td>holds</td></tr><tr><td>c3</td><td>Pooled over stocks and forecast dates, the normal model&#x27;s 90% band covers the realised 30-day price less than 90% of the time</td><td>yes</td><td>holds</td></tr><tr><td>c4</td><td>The bootstrap band&#x27;s coverage is closer to 90% than the normal band&#x27;s</td><td>yes</td><td>fails</td></tr><tr><td>c5</td><td>The realised price 30 trading days after the window falls inside the homework&#x27;s simulated 90% band for at least 4 of the 5 stocks</td><td>yes</td><td>holds</td></tr></tbody></table></div>
+</section>
+<section id="limits">
+  <h2>Limits</h2>
+  <p class="sub">Five large stocks chosen by hand, all with positive returns over 2023 to 2025. Two years of rolling
+    forecasts is a short record for rare large moves, and coverage checks only the 90% band, not the shape inside it.</p>
+</section>
+<section id="references">
+  <h2>References</h2>
+  <p class="sub">Brooks (2019), Introductory Econometrics for Finance. Cont (2001), Quantitative Finance 1(2). Diebold,
+    Gunther and Tay (1998), International Economic Review 39(4). Efron (1979), Annals of Statistics 7(1). Jarque and
+    Bera (1987), International Statistical Review 55(2). Mandelbrot (1963), Journal of Business 36(4).</p>
+</section>
+</main>
+<footer><div class="wrap">Every number on this page is rendered from reports/results.json. Shubham Oza, MS FinTech, UT Dallas.</div></footer>
+</body>
+</html>

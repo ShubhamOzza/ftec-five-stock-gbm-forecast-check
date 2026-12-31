@@ -1,5 +1,5 @@
 {
- "_source": "The homework brief (Homework1.docx, stays local) and the submitted R script original_r/ShubhamOza_HW1.R (run on my machine in February 2026; its printed output was not kept).",
+ "_source": "The homework brief (Homework1.docx, stays local) and the submitted R script original_r/ShubhamOza_HW1.R (submitted in Spring 2026; its printed output was not kept).",
  "brief": {"questions": 5, "years": 3, "horizon_days": 30},
  "submitted": {"paths": 500, "seed": 42, "drift": "mean of log returns minus sigma^2/2"}
 }
